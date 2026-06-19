@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.carlocation.controllers.CarFormController"
+      spacing="10">
+    <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+    <Label fx:id="formTitleLabel" text="Ajouter une voiture" style="-fx-font-size: 15; -fx-font-weight: bold;"/>
+
+    <Label text="Marque"/>
+    <TextField fx:id="brandField" promptText="ex: Toyota"/>
+
+    <Label text="Modèle"/>
+    <TextField fx:id="modelField" promptText="ex: Corolla"/>
+
+    <HBox spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Année"/>
+            <TextField fx:id="yearField" promptText="ex: 2022"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Plaque"/>
+            <TextField fx:id="plateField" promptText="ex: AB-1234-CD"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Tarif journalier (MAD)"/>
+            <TextField fx:id="rateField" promptText="ex: 250"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Statut"/>
+            <ComboBox fx:id="statusCombo" prefWidth="140"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: red;" wrapText="true"/>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel"/>
+        <Button text="Enregistrer" onAction="#handleSave"/>
+    </HBox>
+</VBox>

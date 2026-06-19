@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.carlocation.controllers.DashboardController">
+
+    <top>
+        <VBox spacing="6">
+            <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="SupCar Location" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                <Label text="|"/>
+                <Label text="Total: "/>  <Label fx:id="totalCarsLabel" text="0"/>
+                <Label text="  Disponibles: "/><Label fx:id="availableCarsLabel" text="0"/>
+                <Label text="  Loués: "/>     <Label fx:id="rentedCarsLabel" text="0"/>
+                <Label text="  Indisponibles: "/><Label fx:id="unavailableCarsLabel" text="0"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="+ Ajouter voiture" onAction="#openAddCarForm"/>
+                <TextField fx:id="searchField" promptText="Marque, modèle ou plaque..." prefWidth="220"/>
+                <ComboBox fx:id="filterCombo" prefWidth="150"/>
+                <Button text="Chercher" onAction="#handleSearch"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <FlowPane fx:id="carsContainer" hgap="16" vgap="16">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+</BorderPane>

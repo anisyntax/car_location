@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.carlocation.controllers.RentalFormController"
+      spacing="16">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+
+    <Label fx:id="formTitleLabel" text="Louer la voiture" style="-fx-font-size: 15; -fx-font-weight: bold;"/>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <padding><Insets top="6" right="10" bottom="6" left="10"/></padding>
+        <Label text="Voiture :"/>
+        <Label fx:id="carInfoLabel" style="-fx-font-weight: bold;"/>
+    </HBox>
+
+    <Label text="Carte Nationale (CIN)"/>
+    <TextField fx:id="cinField" promptText="ex: AB123456"/>
+
+    <Label text="Permis de Conduire"/>
+    <TextField fx:id="permisField" promptText="ex: 12345678"/>
+
+    <Label text="Méthode de paiement"/>
+    <ComboBox fx:id="paymentCombo" prefWidth="240"/>
+
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label text="Date de début"/>
+            <DatePicker fx:id="startDatePicker"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Durée (jours)"/>
+            <Spinner fx:id="durationSpinner" prefWidth="100"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="endDateLabel" style="-fx-font-weight: bold;"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="returnNowBtn" text="Retour anticipé" onAction="#handleReturnNow" visible="false"/>
+        <Label fx:id="returnedLabel" visible="false"/>
+    </HBox>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: red;" wrapText="true"/>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel"/>
+        <Button text="Enregistrer" onAction="#handleSave"/>
+    </HBox>
+</VBox>
